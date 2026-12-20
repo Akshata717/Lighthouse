@@ -1,0 +1,104 @@
+.writing-area {
+  width: 100%;
+  min-height: 65vh;
+  margin-top: 30px;
+  padding: 25px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  position: relative;
+  background: #faf9f6;
+  padding: 40px;
+  border-radius: 16px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.modal h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.modal p {
+  font-size: 14px;
+  text-align: left;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.modal input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.create-button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #34445E;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+
+.color-picker {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.color-swatch.selected {
+  border-color: #111;
+  outline: 2px solid #faf9f6;
+  outline-offset: -5px;
+}
