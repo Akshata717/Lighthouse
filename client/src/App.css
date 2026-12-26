@@ -174,3 +174,26 @@
   line-height: 2;
   color: #403d38;
 }
+
+.journal-page {
+  max-width: 850px;
+  min-height: 650px;
+  margin: 40px auto 20px;
+  padding: 40px 55px;
+  background: #fffefa;
+  border: 1px solid #e8e2d8;
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #0000000a;
+  position: relative;
+}
+
+.journal-page-header {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #aaa399;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee9df;
+  padding-bottom: 15px;
+}

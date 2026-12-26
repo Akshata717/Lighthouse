@@ -1,48 +1,54 @@
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { supabase } from "./supabase";
+import { useJournals } from "./useJournals";
+import Auth from "./Auth";
 import "./App.css";
 
 const COLORS = ["#A8B5A0", "#34445E", "#C9A9A6", "#D4B483", "#8E7F9C"];
 const maxlen = 30;
 
-type Entry = { date: string; content: string };
-type Journal = { id: string; name: string; color: string; entries: Entry[] };
-
 function App() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
-  const [journals, setJournals] = useState<Journal[]>(() => {
-    const savedJournals = localStorage.getItem("journals");
-
-    if (savedJournals) {
-      return JSON.parse(savedJournals);
-    }
-
-    return [
-      { id: "1", name: "Personal", color: "#A8B5A0", entries: [] },
-      { id: "2", name: "Ideas", color: "#34445E", entries: [] },
-    ];
-  });
-
-  useEffect(() => {
-  localStorage.setItem("journals", JSON.stringify(journals));}, [journals]);
+  const {
+    journals,
+    error,
+    hasLocal,
+    saveEntry,
+    createJournal: addJournal,
+    importLocal,
+    flush,
+  } = useJournals(session?.user.id);
+  const [importing, setImporting] = useState(false);
   const [activeJournalId, setActiveJournalId] = useState<string | null>(null);
   const [newJournalName, setNewJournalName] = useState("");
   const [selectedColor, setSelectedColor] = useState(COLORS[0]);
   const [activeDate, setActiveDate] = useState(
-  new Date().toLocaleDateString("en-CA"));
-  function createJournal() {
-    if (newJournalName.trim() === "") {
-      return;
-    }
+    new Date().toLocaleDateString("en-CA")
+  );
 
-    const newJournal: Journal = {
-      id: crypto.randomUUID(),
-      name: newJournalName.trim(),
-      color: selectedColor,
-      entries: [],
-    };
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setAuthLoading(false);
+    });
 
-    setJournals([...journals, newJournal]);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+      setAuthLoading(false);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  async function createJournal() {
+    const name = newJournalName.trim();
+    if (!name) return;
+    if (!(await addJournal(name, selectedColor))) return;
 
     setNewJournalName("");
     setSelectedColor(COLORS[0]);
@@ -53,38 +59,31 @@ function App() {
     (journal) => journal.id === activeJournalId
   );
   const activeEntry = selectedJournal?.entries.find(
-  (entry) => entry.date === activeDate);
-  const today = new Date().toLocaleDateString("en-CA");
-  const todaysEntry = selectedJournal?.entries.find(
     (entry) => entry.date === activeDate
   );
+  const today = new Date().toLocaleDateString("en-CA");
+  const formattedDate = new Date(activeDate + "T12:00:00").toLocaleDateString(
+    "en-US",
+    {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    }
+  );
 
-  function saveEntry(content: string) {
-    setJournals((previousJournals) =>
-      previousJournals.map((journal) => {
-        if (journal.id !== activeJournalId) {
-          return journal;
-        }
+  const sortedEntries = [...(selectedJournal?.entries ?? [])].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
 
-        const existingEntry = journal.entries.find(
-          (entry) => entry.date === activeDate
-        );
+  const pageNumber =
+    sortedEntries.findIndex((entry) => entry.date === activeDate) + 1;
 
-        if (existingEntry) {
-          return {
-            ...journal,
-            entries: journal.entries.map((entry) =>
-              entry.date === activeDate ? { ...entry, content } : entry
-            ),
-          };
-        }
+  if (authLoading) {
+    return <p>Loading Lighthouse...</p>;
+  }
 
-        return {
-          ...journal,
-          entries: [...journal.entries, { date: activeDate, content }],
-        };
-      })
-    );
+  if (!session) {
+    return <Auth />;
   }
 
   return (
@@ -103,9 +102,32 @@ function App() {
             </p>
           ))}
         </nav>
+        <button
+          onClick={async () => {
+            if (!(await flush())) return;
+            setActiveJournalId(null);
+            await supabase.auth.signOut();
+          }}
+        >
+          Sign out
+        </button>
       </aside>
 
       <main className="main-content">
+        {error && <p role="alert">{error}</p>}
+        {hasLocal && (
+          <button
+            disabled={importing}
+            onClick={async () => {
+              setImporting(true);
+              await importLocal();
+              setImporting(false);
+            }}
+          >
+            Import journals saved in this browser
+          </button>
+        )}
+
         {isCreating && (
           <div className="modal-overlay">
             <div className="modal">
@@ -183,7 +205,9 @@ function App() {
                 className="writing-area"
                 placeholder="Dear diary..."
                 value={activeEntry?.content ?? ""}
-                onChange={(e) => saveEntry(e.target.value)}
+                onChange={(e) =>
+                  saveEntry(selectedJournal!.id, activeDate, e.target.value)
+                }
               />
 
               <div className="journal-page-footer">
@@ -193,13 +217,9 @@ function App() {
             <div className="page-navigation">
               <button
                 onClick={() => {
-                  const dates = selectedJournal?.entries
+                  const previousDates = sortedEntries
                     .map((entry) => entry.date)
-                    .sort();
-
-                  if (!dates) return;
-
-                  const previousDates = dates.filter((date) => date < activeDate);
+                    .filter((date) => date < activeDate);
 
                   if (previousDates.length > 0) {
                     setActiveDate(previousDates[previousDates.length - 1]);
@@ -209,23 +229,13 @@ function App() {
                 ← Previous Page
               </button>
 
-              <button
-                onClick={() => {
-                  setActiveDate(today);
-                }}
-              >
-                Today
-              </button>
+              <button onClick={() => setActiveDate(today)}>Today</button>
 
               <button
                 onClick={() => {
-                  const dates = selectedJournal?.entries
-                    .map((entry) => entry.date)
-                    .sort();
-
-                  if (!dates) return;
-
-                  const nextDate = dates.find((date) => date > activeDate);
+                  const nextDate = sortedEntries.find(
+                    (entry) => entry.date > activeDate
+                  )?.date;
 
                   if (nextDate) {
                     setActiveDate(nextDate);
