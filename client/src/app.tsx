@@ -4,6 +4,7 @@ import { supabase } from "./supabase";
 import { useJournals } from "./useJournals";
 import Auth from "./Auth";
 import "./App.css";
+import Reflect from "./Reflect";
 
 const COLORS = ["#A8B5A0", "#34445E", "#C9A9A6", "#D4B483", "#8E7F9C"];
 const maxlen = 30;
@@ -214,6 +215,10 @@ function App() {
                 <span>Take your time. This space is yours.</span>
               </div>
             </div>
+            <Reflect
+                key={`${activeJournalId}-${activeDate}`}
+                text={activeEntry?.content ?? ""}
+              />
             <div className="page-navigation">
               <button
                 onClick={() => {
