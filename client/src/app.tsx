@@ -5,6 +5,7 @@ import { useJournals } from "./useJournals";
 import Auth from "./Auth";
 import "./App.css";
 import Reflect from "./Reflect";
+import Prompts from "./Prompts";
 
 const COLORS = ["#A8B5A0", "#34445E", "#C9A9A6", "#D4B483", "#8E7F9C"];
 const maxlen = 30;
@@ -196,6 +197,16 @@ function App() {
             </button>
 
             <h1>{selectedJournal?.name}</h1>
+              <Prompts
+                onPick={(prompt) => {
+                  const current = activeEntry?.content.trimEnd() ?? "";
+                  saveEntry(
+                    selectedJournal!.id,
+                    activeDate,
+                    (current ? current + "\n\n" : "") + prompt + "\n"
+                  );
+                }}
+              />            
             <div className="journal-page">
               <div className="journal-page-header">
                 <span>LIGHTHOUSE JOURNAL</span>
