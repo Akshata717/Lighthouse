@@ -17,14 +17,14 @@
   box-sizing: border-box;
   background: #fff;
   color: #222;
-  border-left: 10px solid #d4b483;
-  border-radius: 4px 12px 12px 4px;
   text-align: left;
 }
 
-.auth-card h1,
-.auth-card p {
-  margin: 0;
+.auth-card h1 {
+  font-size: 3rem;
+}
+.auth-card p { 
+  margin-top: 10px;
   color: inherit;
 }
 

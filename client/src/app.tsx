@@ -7,7 +7,7 @@ import "./App.css";
 import Reflect from "./Reflect";
 import Prompts from "./Prompts";
 
-const COLORS = ["#A8B5A0", "#34445E", "#C9A9A6", "#D4B483", "#8E7F9C"];
+const COLORS = ["#86a1db", "#b4dfff", "#f7ffb2", "#ffdca7", "#ffa3bf"];
 const maxlen = 30;
 
 function App() {

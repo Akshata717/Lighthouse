@@ -12,6 +12,12 @@
   line-height: 1.8;
 }
 
+.main-content h1 + p {
+  margin-top: 35px;
+}
+
+
+
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -27,7 +33,7 @@
 
 .modal {
   position: relative;
-  background: #faf9f6;
+  background: #fffefa;
   padding: 40px;
   border-radius: 16px;
   width: 420px;
@@ -196,4 +202,42 @@
   justify-content: space-between;
   border-bottom: 1px solid #eee9df;
   padding-bottom: 15px;
+}
+
+.bookshelf {
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.book h3 {
+  margin: 0;
+  padding: 0 8px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.5rem, 2vw, 1.1rem);
+  line-height: 1.2;
+}
+
+.sidebar {
+  background-color: #eecd8f;
+  color: #000000;
+}
+
+.sidebar h2,
+.sidebar nav p {
+  color: #000000;
+}
+
+.journal-title {
+  font-size: 18px;
+  letter-spacing: normal;
+  color: #403d38;
 }
