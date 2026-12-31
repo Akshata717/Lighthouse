@@ -14,13 +14,15 @@ export default function Prompts({ onPick }: { onPick: (prompt: string) => void }
     Math.floor(Math.random() * PROMPTS.length)
   );
 
-  return (
-    <div>
-      <p>{PROMPTS[index]}</p>
+return (
+  <div style={{ marginTop: 40, textAlign: "center" }}>
+    <p>{PROMPTS[index]}</p>
+    <div style={{ display: "flex", justifyContent: "center", gap: 24 }}>
       <button onClick={() => onPick(PROMPTS[index])}>Use this prompt</button>
       <button onClick={() => setIndex((index + 1) % PROMPTS.length)}>
         Another one
       </button>
     </div>
-  );
+  </div>
+);
 }
