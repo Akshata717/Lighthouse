@@ -1,8 +1,9 @@
 # Lighthouse
+*to remind you the light always comes back...*
+
+Lighthouse is an AI-assisted journaling app that makes self-reflection feel more approachable.
  
-An AI-assisted journaling app that aims to make self-reflection feel approachable.
- 
-I built Lighthouse to learn full-stack development and working with APIs.
+I built Lighthouse to learn full-stack development and working with APIs. Journaling has always been a big part of my life and has helped me navigate life's waves. I made this to bring my journaling online and notice common CBT thinking patterns I might be falling into. It's definitely something I would use in my day to day.
  
 ## Features
  
@@ -54,18 +55,18 @@ React, TypeScript, Python, Vite, FastAPI, Supabase (Auth and Postgres), Gemini A
    npm run dev
    ```
  
+## Next steps
+
+- [ ] Guided reflection
+- [ ] Deleting journals and entries
+- [ ] Password reset
+- [ ] UI redesign and mobile layout
+- [ ] Deployment
+ 
 ## A note on privacy and safety
  
 Clicking **Reflect** sends that entry to Google's Gemini API. Lighthouse is not
 therapy or a crisis service, and its keyword check will not catch everything.
 This is a learning project, so please don't enter sensitive personal information.
 In Canada, you can call or text 9-8-8 for suicide crisis support.
- 
-## Next steps
- 
-- Guided reflection
-- Deleting journals and entries
-- Password reset
-- UI redesign and mobile layout
-- Deployment
  
