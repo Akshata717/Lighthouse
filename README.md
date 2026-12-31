@@ -17,7 +17,7 @@ I built Lighthouse to learn full-stack development and working with APIs. Journa
  
 ## Tech stack
  
-React, TypeScript, Python, Vite, FastAPI, Supabase (Auth and Postgres), Gemini API
+React, TypeScript, Python, Vite, FastAPI, CSS, SQL, Supabase (Auth and Postgres), Gemini API
  
 ## Running it locally
  
