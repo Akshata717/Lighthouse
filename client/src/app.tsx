@@ -174,7 +174,7 @@ function App() {
         {activeJournalId === null ? (
           <>
             <h1>Lighthouse</h1>
-            <p>to remind you the light paves the path...</p>
+            <p>to remind you the light always comes back...</p>
             <hr />
 
             <div className="bookshelf">
